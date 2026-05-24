@@ -111,7 +111,7 @@ const RecommendationPage: React.FC<RecommendationPageProps> = ({
           if (p.group === 'salary') return canTakeSalary;
           if (p.group === 'housing') return canTakeHousing;
           if (p.group.includes('social_vulnerable')) return isSociallyVulnerable;
-          if (p.id === 'post_first') return isPoFirst;
+          if (p.id === 'post_first') return !isPoFirst;
           return true;
         })
         .map(p => p.id);
