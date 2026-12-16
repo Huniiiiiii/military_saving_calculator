@@ -7,10 +7,11 @@ import { supabase } from '../lib/supabase';
 
 interface OnboardingProps {
   onStart: () => void;
+  onGuide: () => void;
   onAdmin: () => void;
 }
 
-const Onboarding: React.FC<OnboardingProps> = ({ onStart, onAdmin }) => {
+const Onboarding: React.FC<OnboardingProps> = ({ onStart, onGuide, onAdmin }) => {
   const [clickCount, setClickCount] = useState(0);
   const [percentage, setPercentage] = useState<string>("11.0");
 
@@ -41,6 +42,17 @@ const Onboarding: React.FC<OnboardingProps> = ({ onStart, onAdmin }) => {
       });
     }
     onStart();
+  };
+
+  const handleGuide = () => {
+    if (import.meta.env.PROD) {
+      ReactGA.event({
+        category: 'User',
+        action: 'onboarding_guide_click',
+        label: '군적금 알아보기'
+      });
+    }
+    onGuide();
   };
 
   const handleAdminTrigger = () => {
@@ -115,15 +127,14 @@ const Onboarding: React.FC<OnboardingProps> = ({ onStart, onAdmin }) => {
               <ChevronRight size={20} className="group-hover:translate-x-1 transition-transform" />
             </button>
 
-            <a 
-              href="https://www.mnd.go.kr/mbshome/mbs/mnd/subview.jsp?id=mnd_011302060000"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-5 flex items-center justify-center gap-1 text-slate-400 hover:text-slate-600 transition-colors"
+            <button 
+              type="button"
+              onClick={handleGuide}
+              className="mt-5 mx-auto flex items-center justify-center gap-1 text-slate-400 hover:text-slate-600 transition-colors"
             >
               <span className="text-[11px] font-bold border-b border-slate-300">적금이 궁금하다면?</span>
               <ChevronRight size={12} strokeWidth={3} />
-            </a>
+            </button>
 
             <p 
               onClick={handleAdminTrigger}

@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import ReactGA from 'react-ga4';
 import { AnimatePresence } from 'framer-motion';
 import Onboarding from './pages/Onboarding';
+import GuidePage from './pages/GuidePage';
 import InputPage from './pages/InputPage';
 import CalculatorPage from './pages/CalculatorPage';
 import ResultPage from './pages/ResultPage';
@@ -41,7 +42,7 @@ const App: React.FC = () => {
   const [isDataLoaded, setIsDataLoaded] = useState(false);
   const [globalData, setGlobalData] = useState<GlobalData | null>(null);
 
-  const [step, setStep] = useState<'onboarding' | 'input' | 'calculator' | 'result' | 'recommendation' | 'admin' | 'inquiry' | 'discharge-celebration'>('onboarding');
+  const [step, setStep] = useState<'onboarding' | 'guide' | 'input' | 'calculator' | 'result' | 'recommendation' | 'admin' | 'inquiry' | 'discharge-celebration'>('onboarding');
   const [selectedBranchId, setSelectedBranchId] = useState('');
   const [months, setMonths] = useState(18);
   const [enlistmentDate, setEnlistmentDate] = useState(new Date().toISOString().split('T')[0]);
@@ -150,10 +151,23 @@ const App: React.FC = () => {
     <div className="font-sans antialiased text-slate-900 overflow-x-hidden">
       <AnimatePresence mode="wait">
         {step === 'onboarding' && (
-          <Onboarding key="onboarding" onStart={() => setStep('input')} onAdmin={() => setStep('admin')} />
+          <Onboarding
+            key="onboarding"
+            onStart={() => setStep('input')}
+            onGuide={() => setStep('guide')}
+            onAdmin={() => setStep('admin')}
+          />
+        )}
+
+        {step === 'guide' && (
+          <GuidePage
+            key="guide"
+            onBack={() => setStep('onboarding')}
+            onStartCalculator={() => setStep('input')}
+          />
         )}
         
-        {step !== 'onboarding' && (!isDataLoaded || !globalData ? (
+        {step !== 'onboarding' && step !== 'guide' && (!isDataLoaded || !globalData ? (
           <div key="loading" className="min-h-screen bg-white flex items-center justify-center">
             <div className="flex flex-col items-center gap-4">
               <div className="w-12 h-12 border-4 border-blue-50 border-t-blue-500 rounded-full animate-spin"></div>
