@@ -31,8 +31,10 @@ export interface GlobalData {
   };
 }
 
-if (import.meta.env.PROD) {
-  ReactGA.initialize('G-3K28LXY5ZB');
+const gaMeasurementId = import.meta.env.VITE_GA_MEASUREMENT_ID;
+
+if (import.meta.env.PROD && gaMeasurementId) {
+  ReactGA.initialize(gaMeasurementId);
 }
 
 const App: React.FC = () => {
